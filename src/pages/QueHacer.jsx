@@ -3,6 +3,9 @@ import DescriptionBlock from '../components/DescriptionBlock'
 import InfoCard from '../components/InfoCard'
 import AgendaExterna from '../components/AgendaExterna'
 import CityTourLanding from '../components/CityTourLanding'
+import Eventos from './Eventos'
+import EventosDeportivos from './EventosDeportivos'
+import CongresosConvenciones from './CongresosConvenciones'
 
 function QueHacer() {
 
@@ -34,6 +37,18 @@ function QueHacer() {
     <CityTourLanding />
   )
 
+  const EventosPage = () => (
+    <Eventos />
+  )
+
+  const EventosDeportivosPage = () => (
+    <EventosDeportivos />
+  )
+
+  const CongresosConvencionesPage = () => (
+    <CongresosConvenciones />
+  )
+
 
 
   return (
@@ -45,6 +60,9 @@ function QueHacer() {
         <Route path="/paseos-guiados" element={<PaseosTuristicosGuiados />} />
         <Route path="/playas" element={<Playas />} />
         <Route path="/city-tour" element={<CityTour />} />
+        <Route path="/eventos" element={<EventosPage />} />
+        <Route path="/eventos-deportivos" element={<EventosDeportivosPage />} />
+        <Route path="/congresos-convenciones" element={<CongresosConvencionesPage />} />
       </Routes>
     </div>
   )

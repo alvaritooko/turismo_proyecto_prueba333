@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FiArrowRight, FiCalendar, FiMapPin, FiMail, FiUser, FiCoffee, FiTrendingUp, FiThumbsUp, FiNavigation } from 'react-icons/fi'
+import { FiArrowRight, FiCalendar, FiMapPin, FiMail, FiUser, FiCoffee, FiTrendingUp, FiThumbsUp, FiNavigation, FiX, FiCheck, FiExternalLink } from 'react-icons/fi'
 import EventBanner from '../components/EventBanner'
+import FeaturedEvents from '../components/FeaturedEvents'
 import React from 'react'
 
 function Home() {
   const [currentWord, setCurrentWord] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [selectedImperdible, setSelectedImperdible] = useState(null)
 
   const rotatingWords = ["GASTRONOMÍA", "ALOJAMIENTO", "ACTIVIDADES", "CITY TOUR"]
 
@@ -46,6 +48,89 @@ function Home() {
       imagen: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ]
+
+  // Datos detallados de los imperdibles
+  const imperdiblesData = [
+    {
+      id: 1,
+      titulo: "CATAMARÁN",
+      subtitulo: "MBURUCUYÁ CONNECTION",
+      imagen: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      tituloModal: "PASEO FLUVIAL: CATAMARÁN MBURUCUYÁ CONNECTION",
+      descripcion: "Recorrido turístico por el río Paraná que permite disfrutar de las mejores vistas de la ciudad desde el agua. El catamarán Mburucuyá Connection ofrece una experiencia única para conocer Posadas desde una perspectiva diferente.",
+      tipo: "Paseo Fluvial",
+      ubicacion: "Puerto de Posadas",
+      recomendaciones: [
+        "Reservar con anticipación",
+        "Llevar protector solar",
+        "Cámara fotográfica"
+      ],
+      horarios: "Salidas diarias a las 10:00, 15:00 y 18:00",
+      precio: "Desde $2.500 por persona",
+      contacto: "https://www.facebook.com/mburucuyaconnection"
+    },
+    {
+      id: 2,
+      titulo: "COSTANERA",
+      subtitulo: "11km de costanera",
+      imagen: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      tituloModal: "PASEO PEATONAL: COSTANERA DE POSADAS",
+      descripcion: "La costanera de Posadas es uno de los paseos más hermosos del país, con 11 kilómetros de extensión a orillas del río Paraná. Ofrece espacios verdes, pistas de skate, ciclovías, playas urbanas y una vista espectacular del río y la ciudad de Encarnación.",
+      tipo: "Paseo Peatonal",
+      ubicacion: "Costanera Sur",
+      recomendaciones: [
+        "Usar ropa cómoda",
+        "Hidratación",
+        "Protector solar"
+      ],
+      horarios: "Abierto las 24 horas",
+      precio: "Gratuito",
+      contacto: "https://www.facebook.com/posadasturismo"
+    },
+    {
+      id: 3,
+      titulo: "CINE IMAX",
+      subtitulo: "Experiencia IMAX",
+      imagen: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      tituloModal: "ENTRETENIMIENTO: CINE IMAX POSADAS",
+      descripcion: "El primer cine IMAX de la región ofrece una experiencia cinematográfica única con pantalla gigante y sonido envolvente. Ideal para disfrutar de las mejores películas en formato IMAX y documentales sobre naturaleza y aventura.",
+      tipo: "Entretenimiento",
+      ubicacion: "Shopping Posadas",
+      recomendaciones: [
+        "Reservar entradas online",
+        "Llegar 15 minutos antes",
+        "No llevar alimentos"
+      ],
+      horarios: "De martes a domingo de 14:00 a 23:00",
+      precio: "Desde $1.800 por entrada",
+      contacto: "https://www.cinepolis.com.ar"
+    },
+    {
+      id: 4,
+      titulo: "MONUMENTO ANDRESITO",
+      subtitulo: "Bajada Vieja",
+      imagen: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      tituloModal: "PASEO PEATONAL: BAJADA VIEJA + MONUMENTO A ANDRESITO",
+      descripcion: "Circuito peatonal por uno de los barrios más emblemáticos de Posadas, la Bajada Vieja es la zona fundacional y el recorrido lleva al turista por la historia de los primeros pobladores, los mensúes y kapangas. El monumento a Andresito Guacurarí rinde homenaje al líder guaraní.",
+      tipo: "Paseo Peatonal",
+      ubicacion: "Bajada Vieja",
+      recomendaciones: [
+        "Usar ropa cómoda",
+        "Hidratación"
+      ],
+      horarios: "Abierto las 24 horas",
+      precio: "Gratuito",
+      contacto: "https://www.facebook.com/posadasturismo"
+    }
+  ]
+
+  const openModal = (imperdible) => {
+    setSelectedImperdible(imperdible)
+  }
+
+  const closeModal = () => {
+    setSelectedImperdible(null)
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -111,36 +196,22 @@ function Home() {
             </div>
             {/* Columna derecha */}
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
-                INFORMES TURÍSTICOS
-              </h3>
-              <div className="space-y-2">
-                <div className="flex items-center space-x-1 text-sm">
-                  <span className="text-[#34bc74]">WhatsApp -</span>
-                  <a 
-                    href="https://wa.me/5493764578395" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-[#34bc74] hover:text-[#34bc74] font-medium"
-                  >
-                    +54 9 376 4 578395
-                  </a>
-                  <span className="text-[#34bc74]">🔗</span>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-[#34bc74] mb-2">11km</div>
+                  <div className="text-sm text-gray-600">Costanera</div>
                 </div>
-                {/* Cita destacada */}
-                <div className="bg-white border-2 border-gray-200 rounded-lg p-3 relative">
-                  <div className="absolute top-2 left-4 text-2xl text-gray-300">"</div>
-                  <div className="pt-2 pb-4 px-2">
-                    <p className="text-gray-700 text-xs leading-relaxed">
-                      ¡Y la oferta gastronómica de la mano de los mejores restós! Disfrutá de la ciudad con las actividades que tenemos para vos.
-                    </p>
-                  </div>
-                  <div className="absolute bottom-2 right-4 text-2xl text-gray-300">"</div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-[#34bc74] mb-2">24°C</div>
+                  <div className="text-sm text-gray-600">Temperatura promedio</div>
                 </div>
-                {/* Atribución */}
-                <div className="text-center space-y-0">
-                  <p className="font-bold text-gray-900 text-xs">Posadas Turismo</p>
-                  <p className="text-xs text-gray-600">Municipalidad de Posadas</p>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-[#34bc74] mb-2">365</div>
+                  <div className="text-sm text-gray-600">Días de sol</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-[#34bc74] mb-2">100+</div>
+                  <div className="text-sm text-gray-600">Restaurantes</div>
                 </div>
               </div>
             </div>
@@ -158,42 +229,18 @@ function Home() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              {
-                id: 1,
-                titulo: "CATAMARÁN",
-                subtitulo: "MBURUCUYÁ CONNECTION",
-                imagen: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-              },
-              {
-                id: 2,
-                titulo: "COSTANERA",
-                subtitulo: "11km de costanera",
-                imagen: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-              },
-              {
-                id: 3,
-                titulo: "CINE IMAX",
-                subtitulo: "Experiencia IMAX",
-                imagen: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-              },
-              {
-                id: 4,
-                titulo: "MONUMENTO ANDRESITO",
-                subtitulo: "Bajada Vieja",
-                imagen: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-              }
-            ].map((imperdible) => (
+            {imperdiblesData.map((imperdible) => (
               <div 
                 key={imperdible.id}
-                className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                onClick={() => openModal(imperdible)}
               >
                 {/* Imagen cuadrada */}
                 <div className="aspect-square w-full flex items-center justify-center overflow-hidden">
                   <img 
                     src={imperdible.imagen} 
                     alt={imperdible.titulo}
-                    className="w-full h-full object-cover object-center rounded"
+                    className="w-full h-full object-cover object-center rounded transition-transform duration-300 hover:scale-110"
                   />
                 </div>
                 
@@ -203,7 +250,7 @@ function Home() {
                   <p className="text-xs text-gray-600 mb-2">
                     {imperdible.subtitulo}
                   </p>
-                  <button className="bg-[#34bc74] text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-[#34bc74] transition-colors">
+                  <button className="bg-[#34bc74] text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-[#2a9d5f] transition-colors">
                     Conocer más
                   </button>
                 </div>
@@ -212,6 +259,102 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* Modal de Información Detallada */}
+      {selectedImperdible && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            {/* Header del modal */}
+            <div className="bg-[#34bc74] text-white p-4 rounded-t-lg flex justify-between items-center">
+              <h2 className="text-xl font-bold">{selectedImperdible.tituloModal}</h2>
+              <button 
+                onClick={closeModal}
+                className="text-white hover:text-gray-200 transition-colors"
+              >
+                <FiX size={24} />
+              </button>
+            </div>
+
+            {/* Contenido del modal */}
+            <div className="p-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Imagen */}
+                <div className="space-y-4">
+                  <img 
+                    src={selectedImperdible.imagen} 
+                    alt={selectedImperdible.titulo}
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  <div className="flex space-x-2">
+                    <div className="w-3 h-3 bg-[#34bc74] rounded-full"></div>
+                    <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+                  </div>
+                </div>
+
+                {/* Información */}
+                <div className="space-y-4">
+                  {/* Tipo y ubicación */}
+                  <div className="flex space-x-4">
+                    <div className="flex items-center text-sm text-gray-600">
+                      <FiUser className="mr-2" />
+                      {selectedImperdible.tipo}
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <FiMapPin className="mr-2" />
+                      {selectedImperdible.ubicacion}
+                    </div>
+                  </div>
+
+                  {/* Descripción */}
+                  <div>
+                    <p className="text-gray-700 leading-relaxed">
+                      {selectedImperdible.descripcion}
+                    </p>
+                  </div>
+
+                  {/* Recomendaciones */}
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-2">RECOMENDACIONES</h3>
+                    <ul className="space-y-1">
+                      {selectedImperdible.recomendaciones.map((rec, index) => (
+                        <li key={index} className="flex items-center text-sm text-gray-700">
+                          <FiCheck className="text-[#34bc74] mr-2 flex-shrink-0" />
+                          {rec}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Información adicional */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-1">Horarios</h4>
+                      <p className="text-sm text-gray-600">{selectedImperdible.horarios}</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-1">Precio</h4>
+                      <p className="text-sm text-gray-600">{selectedImperdible.precio}</p>
+                    </div>
+                  </div>
+
+                  {/* Enlace de contacto */}
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">AUDIOGUÍAS</h4>
+                    <a 
+                      href={selectedImperdible.contacto}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-[#34bc74] hover:text-[#2a9d5f] transition-colors"
+                    >
+                      Disponible - <FiExternalLink className="ml-1" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 2.3. Módulo Promocional - Evento Cervecero */}
       <EventBanner />
@@ -226,32 +369,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {eventosPosadas.map((evento) => (
-              <div key={evento.id} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <div className="h-48">
-                  <img 
-                    src={evento.imagen} 
-                    alt={evento.titulo}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center text-[#34bc74] mb-2">
-                    <FiCalendar className="mr-2 text-sm" />
-                    <span className="text-sm font-medium">{evento.fecha}</span>
-                  </div>
-                  <h3 className="text-xl font-light !font-light text-gray-900 mb-3" style={{fontWeight: 300}}>{evento.titulo}</h3>
-                  <p className="text-gray-600 leading-relaxed mb-4 text-sm">
-                    {evento.descripcion}
-                  </p>
-                  <button className="text-[#34bc74] font-semibold hover:text-[#2a9d5f] transition-colors text-sm">
-                    Más información →
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FeaturedEvents limit={3} />
         </div>
       </section>
 
@@ -355,10 +473,13 @@ function Home() {
                 </p>
                 
                 {/* Botón de acción */}
-                <button className="inline-flex items-center bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                <Link 
+                  to="/feriados-regionales"
+                  className="inline-flex items-center bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+                >
                   <FiCalendar className="mr-2 text-gray-500" />
                   VER FERIADOS
-                </button>
+                </Link>
               </div>
             </div>
           </div>

@@ -28,6 +28,9 @@ function Navbar({ isMobile = false, onClose }) {
       path: '/que-hacer',
       submenu: [
         { title: 'Agenda Ciudad', path: '/que-hacer/agenda-ciudad' },
+        { title: 'Eventos', path: '/que-hacer/eventos' },
+        { title: 'Eventos Deportivos', path: '/que-hacer/eventos-deportivos' },
+        { title: 'Congresos y Convenciones', path: '/que-hacer/congresos-convenciones' },
         { title: 'Paseos Turísticos Guiados', path: '/que-hacer/paseos-guiados' },
         { title: 'Playas', path: '/que-hacer/playas' },
         { title: 'City Tour', path: '/que-hacer/city-tour' }

@@ -9,6 +9,7 @@ import Galeria from '../pages/Galeria'
 import MICE from '../pages/MICE'
 import Noticias from '../pages/Noticias'
 import Contacto from '../pages/Contacto'
+import FeriadosRegionales from '../pages/FeriadosRegionales'
 
 function AppRoutes() {
   return (
@@ -39,6 +40,9 @@ function AppRoutes() {
       
       {/* Contacto */}
       <Route path="/contacto/*" element={<Contacto />} />
+      
+      {/* Feriados Regionales */}
+      <Route path="/feriados-regionales" element={<FeriadosRegionales />} />
     </Routes>
   )
 }
